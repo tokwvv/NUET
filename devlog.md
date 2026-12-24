@@ -1,18 +1,61 @@
+# Devlog
+
+## 24 Dec 2026 (~4 h)
+
+**Did**
+- Drew the layout in Excalidraw: home screen, practice screen, correct/incorrect states, mock test screen (v2)
+- Wrote `architecture.md`: file map, who owns what, data format
+- Wrote the first question in `math.json`
+
+**Decisions**
+- Filter uses checkboxes, so students can pick Math, CT or both
+- Changing the filter starts a new test: new question set, position back to 1, record reset
+- Skipped questions stay white in the record grid
+- Record grid squares are clickable to jump to a question
+- Explanation is shown after every answer, correct or wrong
+- Mock test shown on the home screen as "coming soon" (v2)
+- Question list is owned by `questions.js`, current position by `location.js`
+
+**Problems**
+- First JSON question was missing fields (topic, explanation, ID, image), so I added them
+- Math mixed into normal text: needed a rule, so math is now wrapped in `$...$` (inline) or `$$...$$` (own line)
+- IDs would clash when Math and CT are combined, so they now start with M or C (M0001, C0001)
+- LaTeX backslashes must be written twice inside JSON (`\\frac`)
+
+**Learned**
+- Writing JSON by hand, and how to structure data that several files depend on
+- Writing math in LaTeX
+- Why one place should own shared state (the question list and position)
+
+**Next**
+- Deploy section in `architecture.md`
+- Start building: `index.html` showing the first question from `math.json`
+
+---
+
 ## 23 Dec 2026 (~2 h)
 
 **Did**
-- Finished learning Git basics (commit, push/pull, .gitignore)
-- Created the NUET repo, added the spec and .gitignore
+- Finished learning Git basics (commit, push/pull, `.gitignore`)
+- Created the NUET repo and added the spec, devlog, README and `.gitignore`
+- Researched web tech for v1
+
+**Decisions**
+- Frontend: HTML, CSS, JavaScript, since I already know some of each
+- No backend for v1: all checking runs in the browser, because v1 has no accounts
+- Rejected FastAPI + MySQL for now: two new skills to learn before the 4 Jan launch, and Netlify can't run them. Moved to v2, together with accounts
+- Questions stored in JSON files: keeps content separate from code and moves easily to a database in v2
+- Math: written in LaTeX, displayed with KaTeX
+- Hosting: Netlify. Free, connects to GitHub, and a classmate used it successfully
 
 **Problems**
-- Commit without a message opened Vim; learned to write the
-  message and exit with Esc → :wq
+- Commit without a message opened Vim; learned to write the message and exit with Esc → `:wq`
+- Push failed with "Missing or invalid credentials": the VS Code sign-in helper wasn't running. Fixed by signing in to GitHub through VS Code
 
 **Learned**
 - Commit saves locally; push sends it to GitHub
 - Pull = fetch + merge
+- Static website vs web app with a backend, and when a backend is actually needed
 
 **Next**
-- Research web tech and decide on tools + hosting (24 Dec)
-
-ffff
+- Plan the architecture before coding
