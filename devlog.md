@@ -6,6 +6,7 @@
 - Drew the layout in Excalidraw: home screen, practice screen, correct/incorrect states, mock test screen (v2)
 - Wrote `architecture.md`: file map, who owns what, data format
 - Wrote the first question in `math.json`
+- Added screens & flow (with the layout images) and the deploy section to architecture.md. The architecture is complete.
 
 **Decisions**
 - Filter uses checkboxes, so students can pick Math, CT or both
@@ -15,20 +16,23 @@
 - Explanation is shown after every answer, correct or wrong
 - Mock test shown on the home screen as "coming soon" (v2)
 - Question list is owned by `questions.js`, current position by `location.js`
+- Netlify deploys are controlled, not automatic on every push: each production deploy costs 15 credits (300/month free)
 
 **Problems**
 - First JSON question was missing fields (topic, explanation, ID, image), so I added them
 - Math mixed into normal text: needed a rule, so math is now wrapped in `$...$` (inline) or `$$...$$` (own line)
 - IDs would clash when Math and CT are combined, so they now start with M or C (M0001, C0001)
 - LaTeX backslashes must be written twice inside JSON (`\\frac`)
+- The JSON example in architecture.md rendered as broken math in the preview. Fixed by putting it in a code block, and by using backticks (`), not apostrophes (')
 
 **Learned**
 - Writing JSON by hand, and how to structure data that several files depend on
 - Writing math in LaTeX
-- Why one place should own shared state (the question list and position)
+- Why one place should own shared state (the question list and position) 
+- Markdown code blocks and image links (paths are relative to the file)
+- Netlify's credit system
 
 **Next**
-- Deploy section in `architecture.md`
 - Start building: `index.html` showing the first question from `math.json`
 
 ---
