@@ -1,6 +1,6 @@
 .all-three-grid{
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: 1fr 2fr 1fr;
     background-color: blue;
     margin: 200px;
     margin-top: 50px;
@@ -14,5 +14,17 @@
 }
 
 .task{
+    display: flex;
+    flex-direction: column;
     background-color: brown;
+}
+
+.buttons{
+    display: flex;
+    flex-direction: row;
+    margin-top: 40px;
+    margin-left: 360px;
+    gap: 10px;
+    width: 30px;
+    height: 20px;
 }

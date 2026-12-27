@@ -3,9 +3,10 @@
 <head>
 <title>NUET Prep</title>
 <link rel="stylesheet" href="layout.css">
+
 </head>
 <body>
-
+<script src="systems/questions.js"></script>
 
 <div class="all-three-grid"> 
     <div class="filters">
@@ -20,9 +21,41 @@
             <input type="checkbox" name="filters" value="critical_t" />
             Critical Thinking
         </label>
-        
+
     </div>
-    <div class="task"><p>Question</p></div>
+    <div class="task">
+        <p>The question itself</p>
+        <p>The formula</p>
+
+        <label>
+            <input type="radio" name="options" value="optionA" />
+            A
+        </label>
+
+        <label>
+            <input type="radio" name="options" value="optionB" />
+            B
+        </label>
+
+        <label>
+            <input type="radio" name="options" value="optionC" />
+            C
+        </label>
+
+        <label>
+            <input type="radio" name="options" value="optionD" />
+            D
+        </label>
+
+        <div class="buttons">
+
+            <button id="check-btn" type="button" name="action" value="check">Check</button>
+            
+            <button id="next-btn" type="submit" name="action" value="next">Next</button>
+
+        </div>
+
+    </div>
     <div class="records"><p>records</p></div>
 
 </div>
