@@ -1,5 +1,39 @@
 # Devlog
 
+## 27 Dec 2026 (back after 2 days off sick)
+
+**Did**
+- Created the project folder structure from the architecture (systems/, question_bank/, additions/, documentation/) and moved files into it
+- Built the practice screen skeleton: three-column grid (filters, question, records), filter checkboxes, question + formula placeholders, 4 answer options, Check and Next buttons
+- Set up a local server (site now runs on localhost)
+- Linked JavaScript and loaded `math.json` with fetch: the first question appears in the Console
+
+**Decisions**
+- Skipped the home screen for now; the practice screen comes first since instant checking depends on it
+- Radio buttons for answer options (only one can be picked)
+- Separate flex container for the Check/Next buttons
+- Plain script tags for now (JS modules considered for later)
+
+**Problems**
+- `display: flexbox` isn't valid CSS, so the whole line was ignored
+- In a column flexbox, each checkbox and its label became separate rows; fixed by grouping them inside the label
+- A tutorial's grid code used W3.CSS library classes (`w3-grid`), which hid the line that turns on the grid; my own class needed it written out
+- `width: 1fr` does nothing: `fr` only works in grid column/row setup
+- Stylesheet link was inside `<body>`; moved to `<head>`
+- `console.log(readJson())` printed `undefined`: fetch is asynchronous, so the data has to be printed inside `.then`, once it has arrived
+- Copied fetch code was written as a class method and set the question list to `true` on errors; rewrote it as a normal function that keeps the list empty and prints the error
+
+**Learned**
+- Grid vs flexbox (2D vs 1D), nesting grids, `gap`, relative units
+- The CSS box model, and using Safari's inspector to see sizes
+- Classes and CSS selectors
+- Why JSON can't load from `file://`, and running a local server
+- fetch, promises, and variable scope (`let` at the top of the file)
+
+**Next**
+- Show the question and options from the JSON on the page, then instant checking
+- 5–6 new questions
+
 ## 24 Dec 2026 (~4 h)
 
 **Did**
