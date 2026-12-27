@@ -1,0 +1,18 @@
+.all-three-grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    background-color: blue;
+    margin: 200px;
+    margin-top: 50px;
+    height: 300px;
+}
+
+.filters{
+    display: flex;
+    flex-direction: column;
+    background-color: aquamarine;
+}
+
+.task{
+    background-color: brown;
+}
