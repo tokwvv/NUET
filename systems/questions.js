@@ -10,11 +10,11 @@ function readJson () {
    })
    .then(json => {
         questions = json;
-        task.textContent = questions[0].given
-        question.textContent = questions[0].question
-        formula.textContent = questions[0].formula
+        task.textContent = questions[questionPosition].given
+        question.textContent = questions[questionPosition].question
+        formula.textContent = questions[questionPosition].formula
         options.forEach((span, index) => {
-            span.textContent = questions[0].options[index];
+            span.textContent = questions[questionPosition].options[index];
         });
    })
    .catch(function (error) {

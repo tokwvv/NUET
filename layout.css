@@ -15,7 +15,7 @@
 .task{
     display: flex;
     flex-direction: column;
-    background-color: brown;
+    background-color: rgb(230, 225, 129);
 }
 
 .buttons{
@@ -32,4 +32,13 @@
     display: flex;
     flex-direction: column;
 
+}
+
+.correct{
+    background-color: green;
+
+}
+
+.wrong {
+    background-color: red;
 }
