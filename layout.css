@@ -4,7 +4,6 @@
     background-color: blue;
     margin: 200px;
     margin-top: 50px;
-    height: 300px;
 }
 
 .filters{
@@ -22,9 +21,15 @@
 .buttons{
     display: flex;
     flex-direction: row;
-    margin-top: 40px;
+    margin-top: 60px;
     margin-left: 360px;
     gap: 10px;
     width: 30px;
     height: 20px;
+}
+
+.options{
+    display: flex;
+    flex-direction: column;
+
 }

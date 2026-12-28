@@ -6,7 +6,7 @@
 
 </head>
 <body>
-<script src="systems/questions.js"></script>
+
 
 <div class="all-three-grid"> 
     <div class="filters">
@@ -24,28 +24,35 @@
 
     </div>
     <div class="task">
-        <p>The question itself</p>
-        <p>The formula</p>
+        <p id="Tsk">The task itself</p>
 
-        <label>
-            <input type="radio" name="options" value="optionA" />
-            A
-        </label>
+        <p id="Frml">The formula</p>
 
-        <label>
-            <input type="radio" name="options" value="optionB" />
-            B
-        </label>
+        <p id="Qst">The question</p>
 
-        <label>
-            <input type="radio" name="options" value="optionC" />
-            C
-        </label>
+        <div class="options">
 
-        <label>
-            <input type="radio" name="options" value="optionD" />
-            D
-        </label>
+            <label>
+                <input type="radio" name="options" value="0" />
+                <span class="option-text">A</span>
+            </label>
+
+            <label>
+                <input type="radio" name="options" value="1" />
+                <span class="option-text">B</span>
+            </label>
+
+            <label>
+                <input type="radio" name="options" value="2" />
+                <span class="option-text">C</span>
+            </label>
+
+            <label>
+                <input type="radio" name="options" value="3" />
+                <span class="option-text">D</span>
+            </label>
+
+        </div>
 
         <div class="buttons">
 
@@ -62,6 +69,6 @@
 
 
 
-
+<script src="systems/questions.js"></script> 
 </body>
 </html>
