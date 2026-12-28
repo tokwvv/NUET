@@ -1,5 +1,52 @@
 # Devlog
 
+## 28 Dec 2026
+
+**Did**
+- Showed the first question from `math.json` on the page: intro, formula, task and all 4 options
+- Reordered the question area (intro → formula → task → options) and let the columns grow with their content
+- Built instant checking in `checking.js`:
+  - Check button reacts to clicks
+  - Finds the selected option, with a message if nothing is selected
+  - Gets the current question through a shared position variable
+  - Compares the choice with the answer
+  - Colours the correct option green and a wrong choice red
+
+**Decisions**
+- Option text lives in a `<span>` inside each label, so JS can change the text without removing the radio button
+- Radio `value`s are the option indexes (0–3), matching `"answer"` in the JSON
+- One shared position variable for the current question instead of hard-coded `[0]`s
+- The correct option is found by its value, not its position, so it keeps working if options are shuffled later
+- Explanation box moved to 2 Jan (with the record grid); today's milestone was checking itself
+- Questions: existing mock material is used only as a map of topics and difficulty; new questions are drafted with AI and every one is solved and checked by me before it goes in (idea: a `"verified"` field)
+
+**Problems**
+- Safari kept showing an old cached version of the JS; fixed with Cmd + Option + R (Cmd + Shift + R opens Reader mode in Safari)
+- Wrote the file path `question_bank/math.json` instead of the `questions` variable when reading data
+- Setting a label's `textContent` wiped out the radio button inside it; fixed by putting the text in a span
+- Copied code selected `button` elements, but the options are labels, so nothing happened
+- After "no option chosen", the function kept running; fixed with an early `return` (guard clause)
+- Radio values are text (`"3"`) while the answer is a number (`3`); converted with `Number()` and compared with `===`
+- A template literal written with single quotes didn't insert the variable; needs backticks
+- Typed `git status` into the terminal running the server; Git needs a second terminal
+
+**Learned**
+- The DOM: selecting elements and changing `textContent`
+- Arrays vs objects: index first, then field (`questions[i].field`)
+- Event listeners, the `:checked` selector, attribute selectors
+- Guard clauses with early `return`
+- `===` vs `==`, and converting text to numbers
+- `classList.add`, `closest()`, template literals
+- How shared variables work between plain script files (declare once, load order matters)
+- Server log codes: 200 (sent) and 304 (browser used its cached copy)
+
+**Next**
+- Small test batch of questions: a few more in `math.json` and the first ones in `ct.json`
+- Math/CT filter and the Next button, so practice mode works in the browser
+- When Next loads a question: clear the colour classes
+- Lock the options and the Check button after checking
+- Explanation box (2 Jan)
+
 ## 27 Dec 2026 (back after 2 days off sick)
 
 **Did**
